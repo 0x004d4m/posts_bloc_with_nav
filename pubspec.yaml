@@ -1,4 +1,4 @@
-name: posts-bloc-with-nav
+name: posts_bloc_with_nav
 description: 'Flutter app demonstrating Session 6 topics: Navigation, App Flow, Auth-driven routing, and State-driven navigation using flutter_bloc'
 publish_to: 'none'
 version: 1.0.0+1

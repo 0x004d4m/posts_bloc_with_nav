@@ -5,6 +5,7 @@ import '../bloc/registration_event.dart';
 import '../bloc/registration_state.dart';
 import '../bloc/auth_bloc.dart';
 import '../bloc/auth_state.dart';
+import '../validators/register_validator.dart';
 
 /// 3-step registration page
 /// 
@@ -300,12 +301,7 @@ class _RegisterPageState extends State<RegisterPage> {
               filled: true,
               fillColor: Colors.grey[100],
             ),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return 'Please enter your first name';
-              }
-              return null;
-            },
+            validator: RegisterValidator.validateFirstName,
             onChanged: (_) => _updateStep1Data(context),
           ),
           const SizedBox(height: 16),
@@ -321,12 +317,7 @@ class _RegisterPageState extends State<RegisterPage> {
               filled: true,
               fillColor: Colors.grey[100],
             ),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return 'Please enter your last name';
-              }
-              return null;
-            },
+            validator: RegisterValidator.validateLastName,
             onChanged: (_) => _updateStep1Data(context),
           ),
         ],
@@ -377,15 +368,7 @@ class _RegisterPageState extends State<RegisterPage> {
               filled: true,
               fillColor: Colors.grey[100],
             ),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return 'Please enter your email';
-              }
-              if (!value.contains('@')) {
-                return 'Please enter a valid email';
-              }
-              return null;
-            },
+            validator: RegisterValidator.validateEmail,
             onChanged: (_) => _updateStep2Data(context),
           ),
           const SizedBox(height: 16),
@@ -414,15 +397,7 @@ class _RegisterPageState extends State<RegisterPage> {
               filled: true,
               fillColor: Colors.grey[100],
             ),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return 'Please enter your password';
-              }
-              if (value.length < 6) {
-                return 'Password must be at least 6 characters';
-              }
-              return null;
-            },
+            validator: RegisterValidator.validatePassword,
             onChanged: (_) => _updateStep2Data(context),
           ),
           const SizedBox(height: 16),
@@ -451,15 +426,10 @@ class _RegisterPageState extends State<RegisterPage> {
               filled: true,
               fillColor: Colors.grey[100],
             ),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return 'Please confirm your password';
-              }
-              if (value != _passwordController.text) {
-                return 'Passwords do not match';
-              }
-              return null;
-            },
+            validator: (value) => RegisterValidator.validatePasswordConfirmation(
+              value,
+              _passwordController.text,
+            ),
             onChanged: (_) => _updateStep2Data(context),
           ),
         ],
